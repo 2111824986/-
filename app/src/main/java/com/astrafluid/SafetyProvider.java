@@ -5,12 +5,15 @@ import android.content.SharedPreferences;
 import android.database.Cursor;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.Binder;
+import android.os.Process;
 public final class SafetyProvider extends ContentProvider {
  public static final String AUTHORITY="com.astrafluid.safety", METHOD_BEGIN="begin", METHOD_STABLE="stable";
  private SharedPreferences prefs(){return getContext().getSharedPreferences("settings",android.content.Context.MODE_PRIVATE);}
  @Override public boolean onCreate(){return true;}
  @Override public Bundle call(String method,String arg,Bundle extras){
   SharedPreferences p=prefs(); Bundle b=new Bundle();
+  if(Binder.getCallingUid()!=Process.SYSTEM_UID){b.putBoolean("allow",false);return b;}
   synchronized(SafetyProvider.class){
    if(METHOD_BEGIN.equals(method)){
     if(!p.getBoolean("module_enabled",false)||p.getBoolean("guard_disabled",false)){b.putBoolean("allow",false);b.putInt("starts",p.getInt("guard_starts",0));return b;}
