@@ -62,7 +62,7 @@ public final class MainActivity extends Activity {
         content.addView(device);
 
         content.addView(text("当前功能状态", 18));
-        TextView status = text("安全测试阶段：目前尚未安装流体云视觉 Hook。开启开关不会立即改变状态栏外观。待完成 SystemUI 方法验证后再加入实际功能。", 14);
+        TextView status = text("安全测试阶段：目前尚未安装流体云视觉 Hook。防无限重启保护已加入：5 次 SystemUI 启动未能稳定 3 分钟将自动关闭模块；稳定运行 3 分钟后计数清零。不会清除系统界面数据。", 14);
         status.setPadding(0, dp(8), 0, dp(18));
         content.addView(status);
 
